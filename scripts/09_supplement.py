@@ -124,10 +124,10 @@ def mdpi_postprocess(docx):
     tmp.replace(docx)
 
 
-def fmt_t(x):
+def fmt_t(x, cap=True):
     if pd.isna(x):
         return "—"
-    if x >= 1000:
+    if cap and x >= 1000:
         return "> 1000"
     return f"{x:.0f}" if x >= 10 else f"{x:.1f}"
 
@@ -198,7 +198,7 @@ def table_s3():
     for w in ["jul-aug", "apr-sep", "annual"]:
         x = t[t.window == w]
         tab = x[["Region", "Station", "Duration"]].copy()
-        for u in (1, 5, 10, 20):
+        for u in (1, 5, 10):
             tab[f"u = {u} mm"] = x[f"T_gev_u{u}"].map(fmt_t)
         out.append((WIN[w], tab))
     return out
@@ -238,7 +238,7 @@ def table_s5():
         "SEE record": b.see_period.str.replace("-", "–") + " (" + b.see_years.astype(str) + ")",
         "SEE max (mm)": b.see_max_mm.round(1),
         "Rank of 2026": b.rank_vs_see.astype(int),
-        "T Gumbel (90% CI), yr": [f"{fmt_t(t)} ({fmt_t(lo)}–{fmt_t(hi)})"
+        "T Gumbel (90% CI), yr": [f"{fmt_t(t)} ({fmt_t(lo, cap=False)}–{fmt_t(hi, cap=False)})"
                                  for t, lo, hi in zip(b.gumbel_T, b.gumbel_T_ci5, b.gumbel_T_ci95)],
         "T GEV-LM, yr": b.gev_lmom_T.map(fmt_t),
         "100-yr IDF depth (mm)": b.idf_100yr_mm.round(1),
@@ -349,10 +349,10 @@ def main():
           *by_region(s2, ["l", "l"] + ["r"] * 7), ""]
     L += [PB, "",
           div(TABCAP, "**Table S3.** Return period (years) of the largest 2026 1-day and 3-day totals under the GEV distribution "
-          "censored at u = 1, 5, 10 and 20 mm (the analyses use u = 5 mm).")]
+          "censored at u = 1, 5 and 10 mm (the analyses use u = 5 mm).")]
     for w, tab in s3:
         for reg, g in tab.groupby("Region", sort=False):
-            L += ["", div(TABCAP, f"*{w}, {reg}*"), "", md_table(g.drop(columns="Region"), ["l", "l", "r", "r", "r", "r"])]
+            L += ["", div(TABCAP, f"*{w}, {reg}*"), "", md_table(g.drop(columns="Region"), ["l", "l", "r", "r", "r"])]
     L += ["", PB, "",
           div(TABCAP, "**Table S4.** AIC of the five candidate distributions fitted to the annual 1-day and 3-day maxima at each "
           "station (n: number of years). Bold: lowest AIC. The regional selection (Table 4) uses the AIC summed over "
@@ -365,7 +365,8 @@ def main():
           "30 min telemetry with the Weiss correction) compared with the SEE pluviograph annual maxima at the Maule "
           "stations. Rank of 2026 among the SEE years plus 2026. T Gumbel: return period under the Gumbel "
           "distribution fitted by moments (method used by SEE for design), with the 90% percentile bootstrap "
-          "interval (1000 resamples); T GEV-LM: GEV fitted by L-moments. 100-yr IDF depth: Gumbel 100-year depth."),
+          "interval (1000 resamples); T GEV-LM: GEV fitted by L-moments. > 1000: return period above 1000 years (the bounds of the Gumbel "
+          "interval are given in full). 100-yr IDF depth: Gumbel 100-year depth."),
           "", md_table(s5, ["l", "l"] + ["r"] * 8), ""]
     L += [PB, "",
           div(TABCAP, "**Table S6.** The 2026 storms between 1 July and 21 August, defined as runs of days with regional mean "
