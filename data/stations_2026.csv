@@ -1,0 +1,24 @@
+station,dga_code,region,lat,lon,altitude_m,days_from_archive,days_from_telemetry,days_set_to_0mm,days_missing,total_mm,notes
+La Ortiga,04311005,Coquimbo,-30.20972,-70.49028,1560,120,113,0,0,362.5,
+Cochiguaz,04313003,Coquimbo,-30.1425,-70.40667,1560,120,112,1,0,277.8,
+La Serena (Escuela Agrícola),04335002,Coquimbo,-29.90889,-71.25667,15,120,113,0,0,177.4,
+Hurtado,04502005,Coquimbo,-30.27861,-70.67833,1100,120,113,0,0,409.4,Telemetry gap 16 Jul-4 Aug: the measured 373 mm total is distributed over the gap days in proportion to the other Coquimbo stations
+Las Ramadas,04511003,Coquimbo,-31.02111,-70.58917,1380,120,83,30,0,483.2,
+Cogotí 18,04531003,Coquimbo,-31.09111,-70.955,840,90,133,10,0,342.5,
+La Placilla,04554003,Coquimbo,-30.89694,-71.31611,600,120,113,0,0,370.9,
+Huintil,04723002,Coquimbo,-31.57333,-70.99806,650,119,113,1,0,352.8,
+Illapel DGA,04726003,Coquimbo,-31.64333,-71.18194,290,120,113,0,0,253.3,
+Convento Viejo,06034003,Maule,-34.76944,-71.13306,239,120,104,0,9,390.2,No valid data 28 Jul-3 Aug and 5 Aug (counter did not advance); O'Higgins Region
+Los Queñes,07103003,Maule,-35.0,-70.81278,663,120,109,0,4,935.6,Days without a valid observation are missing
+Potrero Grande,07116005,Maule,-35.18333,-71.09778,445,120,113,0,0,1150.0,
+Armerillo DGA,07320004,Maule,-35.70361,-71.07972,514,90,143,0,0,1871.1,Telemetry recorded 85 % of the archive total in Jan-Apr; values from May onward may be underestimates
+Digua Embalse,07331002,Maule,-36.25667,-71.54833,390,120,113,0,0,1059.8,
+San Manuel en Perquilauquén,07332003,Maule,-36.38028,-71.60889,270,120,113,0,0,1180.0,
+Parral,07345001,Maule,-36.19333,-71.82889,175,120,113,0,0,938.0,
+Bullileo Embalse,07350006,Maule,-36.28917,-71.41639,600,120,113,0,0,1365.0,Telemetry recorded 60 % of the archive total in Jan-Apr; values from May onward are probably underestimates
+Ancoa Embalse,07355007,Maule,-35.91056,-71.29583,421,120,113,0,0,1262.1,
+Melozal,07357003,Maule,-35.78556,-71.76639,96,120,108,1,4,590.7,18-22 Jun removed as suspect (about 200 mm while neighbouring stations had < 10 mm)
+San Javier,07359005,Maule,-35.59167,-71.675,135,90,143,0,0,594.8,
+Talca U.C.,07378002,Maule,-35.43583,-71.61944,130,120,113,0,0,438.8,
+Colorado,07378003,Maule,-35.64083,-71.26056,420,120,113,0,0,861.1,
+Pencahue,07381003,Maule,-35.37639,-71.83583,55,120,113,0,0,445.7,
